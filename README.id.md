@@ -10,9 +10,9 @@ Server dijalankan dari subfolder `server/`, bukan dari root folder server panel.
 
 Contoh tampilan file manager:
 
-![Root folder server](images/preview-root.png)
+![Root folder server](preview-root.png)
 
-![Isi folder server/](images/preview-server.png)
+![Isi folder server/](preview-server.png)
 
 ## Variabel
 
