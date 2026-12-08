@@ -10,9 +10,9 @@ The server runs from the `server/` subfolder, not from the panel's server root. 
 
 Example file manager view:
 
-![Server root folder](images/preview-root.png)
+![Server root folder](preview-root.png)
 
-![Contents of server/](images/preview-server.png)
+![Contents of server/](preview-server.png)
 
 ## Variables
 
