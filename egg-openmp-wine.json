@@ -1,0 +1,52 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-11-02T08:50:00+07:00",
+    "name": "open.mp (Windows via Wine)",
+    "author": "support@derrick.web.id",
+    "description": "open.mp versi Windows via Wine.",
+    "features": [],
+    "docker_images": {
+        "open.mp Wine": "derrick0930/openmp-wine:latest"
+    },
+    "file_denylist": [],
+    "startup": "wine omp-server.exe",
+    "config": {
+        "files": "{\n    \"server/config.json\": {\n        \"parser\": \"json\",\n        \"find\": {\n            \"network.port\": \"{{server.build.default.port}}\",\n            \"max_players\": \"{{server.build.env.MAX_PLAYERS}}\"\n        }\n    }\n}",
+        "startup": "{\n    \"done\": \"(?i)(started|running|listening)\"\n}",
+        "logs": "{}",
+        "stop": "exit"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nmkdir -p /mnt/server/server\necho \"Upload file open.mp (omp-server.exe, components, config.json, dll) ke folder server/.\"\n",
+            "container": "debian:bookworm-slim",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Arsitektur Wine",
+            "description": "win32 untuk build x86, win64 jika memakai build x86_64.",
+            "env_variable": "WINEARCH",
+            "default_value": "win32",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:win32,win64",
+            "field_type": "text"
+        },
+        {
+            "name": "Max players",
+            "description": "Jumlah slot pemain. Hanya admin yang bisa mengubah (per server, di Admin > Server > Startup).",
+            "env_variable": "MAX_PLAYERS",
+            "default_value": "50",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|integer|between:1,1000",
+            "field_type": "text"
+        }
+    ]
+}
